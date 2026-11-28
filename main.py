@@ -1,14 +1,20 @@
+
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 
 from simulator import (
     load_network,
-    simulate_cable_failure
+    simulate_cable_failure,
+    get_network_metrics
 )
 
 from analyzer import analyze_threat
 
+
+# ==========================================
+# DIGITAL INFRASTRUCTURE ASSURANCE (DIA)
+# ==========================================
 
 app = FastAPI(
     title="Digital Infrastructure Assurance (DIA)",
@@ -16,12 +22,15 @@ app = FastAPI(
         "Global Internet Resilience "
         "Intelligence and Simulation System"
     ),
-    version="1.0.0",
+    version="1.1.0",
     docs_url="/api/dia/docs"
 )
 
 
-# Frontend connection
+# ==========================================
+# FRONTEND CONNECTION
+# ==========================================
+
 app.add_middleware(
     CORSMiddleware,
     allow_origins=["*"],
@@ -30,11 +39,22 @@ app.add_middleware(
 )
 
 
+# ==========================================
+# REQUEST MODEL
+# ==========================================
+
 class SimulationRequest(BaseModel):
-    cable_id: str
+
+    cable_id: str = Field(
+        min_length=1,
+        description="Cable ID, for example CABLE-01"
+    )
 
 
-# Homepage
+# ==========================================
+# HOMEPAGE
+# ==========================================
+
 @app.get("/")
 def home():
 
@@ -46,57 +66,122 @@ def home():
     }
 
 
-# Backend health
+# ==========================================
+# BACKEND HEALTH
+# ==========================================
+
 @app.get("/api/dia/health")
 def health():
 
     return {
         "project": "Digital Infrastructure Assurance",
+        "abbreviation": "DIA",
         "status": "healthy"
     }
 
 
-# Infrastructure information
+# ==========================================
+# INFRASTRUCTURE INFORMATION
+# ==========================================
+
 @app.get("/api/dia/infrastructure")
 def infrastructure():
 
-    graph, data = load_network()
+    try:
 
-    return data
+        graph, data = load_network()
+
+        return data
+
+    except (ValueError, FileNotFoundError) as error:
+
+        raise HTTPException(
+            status_code=500,
+            detail=str(error)
+        ) from error
 
 
-# Network status
+# ==========================================
+# NETWORK STATUS
+# ==========================================
+
 @app.get("/api/dia/status")
 def status():
 
-    graph, data = load_network()
+    try:
 
-    return {
-        "project": "Digital Infrastructure Assurance",
-        "network": "Sample infrastructure",
-        "nodes": graph.number_of_nodes(),
-        "connections": graph.number_of_edges(),
-        "status": "operational"
-    }
+        graph, data = load_network()
+
+        return {
+            "project": "Digital Infrastructure Assurance",
+            "network": "Sample infrastructure",
+            "nodes": graph.number_of_nodes(),
+            "connections": graph.number_of_edges(),
+            "status": (
+                "operational"
+                if graph.number_of_nodes() > 0
+                and __import__("networkx").is_connected(graph)
+                else "degraded"
+            )
+        }
+
+    except (ValueError, FileNotFoundError) as error:
+
+        raise HTTPException(
+            status_code=500,
+            detail=str(error)
+        ) from error
 
 
-# Cable failure simulation
+# ==========================================
+# NETWORK METRICS
+# ==========================================
+
+@app.get("/api/dia/network-metrics")
+def network_metrics():
+
+    try:
+
+        return get_network_metrics()
+
+    except (ValueError, FileNotFoundError) as error:
+
+        raise HTTPException(
+            status_code=500,
+            detail=str(error)
+        ) from error
+
+
+# ==========================================
+# CABLE FAILURE SIMULATION
+# ==========================================
+
 @app.post("/api/dia/simulate")
 def simulate(request: SimulationRequest):
 
     try:
 
+        # Run infrastructure failure simulation
         result = simulate_cable_failure(
             request.cable_id
         )
 
+        # Load cable information
         _, data = load_network()
 
         cable = next(
-            c for c in data["cables"]
-            if c["id"] == request.cable_id
+            (
+                c for c in data["cables"]
+                if c["id"] == request.cable_id
+            ),
+            None
         )
 
+        if cable is None:
+
+            raise ValueError("Cable not found")
+
+        # Analyze infrastructure threat
         analysis = analyze_threat(
             result,
             cable["criticality"]
@@ -114,4 +199,16 @@ def simulate(request: SimulationRequest):
         raise HTTPException(
             status_code=404,
             detail=str(error)
-        )
+        ) from error
+
+    except (FileNotFoundError, KeyError) as error:
+
+        raise HTTPException(
+            status_code=500,
+            detail=str(error)
+        ) from error
+
+
+# ==========================================
+# END OF DIA BACKEND APPLICATION
+# ==========================================
