@@ -1,0 +1,6 @@
+{
+  "dependencies": {
+    "lucide-react": "^1.83.0",
+    "recharts": "^3.11.2"
+  }
+}
