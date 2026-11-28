@@ -1,0 +1,146 @@
+{
+    "project": "Digital Infrastructure Assurance (DIA)",
+    "dataset_type": "illustrative_prototype",
+    "notice": "This is a demonstration dataset. It is not a verified map of real submarine cable routes, capacities, or live infrastructure status.",
+    "nodes": [
+        {
+            "id": "INDIA",
+            "name": "India",
+            "region": "South Asia",
+            "node_type": "country",
+            "criticality": 10
+        },
+        {
+            "id": "SINGAPORE",
+            "name": "Singapore",
+            "region": "Southeast Asia",
+            "node_type": "connectivity_hub",
+            "criticality": 9
+        },
+        {
+            "id": "UAE",
+            "name": "United Arab Emirates",
+            "region": "Middle East",
+            "node_type": "connectivity_hub",
+            "criticality": 8
+        },
+        {
+            "id": "JAPAN",
+            "name": "Japan",
+            "region": "East Asia",
+            "node_type": "country",
+            "criticality": 8
+        },
+        {
+            "id": "AUSTRALIA",
+            "name": "Australia",
+            "region": "Oceania",
+            "node_type": "country",
+            "criticality": 7
+        },
+        {
+            "id": "SRI_LANKA",
+            "name": "Sri Lanka",
+            "region": "South Asia",
+            "node_type": "country",
+            "criticality": 6
+        },
+        {
+            "id": "EUROPE",
+            "name": "Europe",
+            "region": "Europe",
+            "node_type": "region",
+            "criticality": 9
+        }
+    ],
+    "cables": [
+        {
+            "id": "CABLE-01",
+            "name": "India-Singapore Link",
+            "source": "INDIA",
+            "target": "SINGAPORE",
+            "capacity_gbps": 100,
+            "latency_ms": 45,
+            "criticality": 9,
+            "status": "active",
+            "cable_type": "submarine"
+        },
+        {
+            "id": "CABLE-02",
+            "name": "India-UAE Link",
+            "source": "INDIA",
+            "target": "UAE",
+            "capacity_gbps": 80,
+            "latency_ms": 60,
+            "criticality": 8,
+            "status": "active",
+            "cable_type": "submarine"
+        },
+        {
+            "id": "CABLE-03",
+            "name": "UAE-Europe Link",
+            "source": "UAE",
+            "target": "EUROPE",
+            "capacity_gbps": 90,
+            "latency_ms": 75,
+            "criticality": 9,
+            "status": "active",
+            "cable_type": "submarine"
+        },
+        {
+            "id": "CABLE-04",
+            "name": "Singapore-Japan Link",
+            "source": "SINGAPORE",
+            "target": "JAPAN",
+            "capacity_gbps": 70,
+            "latency_ms": 50,
+            "criticality": 8,
+            "status": "active",
+            "cable_type": "submarine"
+        },
+        {
+            "id": "CABLE-05",
+            "name": "Singapore-Australia Link",
+            "source": "SINGAPORE",
+            "target": "AUSTRALIA",
+            "capacity_gbps": 65,
+            "latency_ms": 55,
+            "criticality": 7,
+            "status": "active",
+            "cable_type": "submarine"
+        },
+        {
+            "id": "CABLE-06",
+            "name": "India-Sri Lanka Link",
+            "source": "INDIA",
+            "target": "SRI_LANKA",
+            "capacity_gbps": 40,
+            "latency_ms": 20,
+            "criticality": 6,
+            "status": "active",
+            "cable_type": "submarine"
+        },
+        {
+            "id": "CABLE-07",
+            "name": "Sri Lanka-Singapore Link",
+            "source": "SRI_LANKA",
+            "target": "SINGAPORE",
+            "capacity_gbps": 45,
+            "latency_ms": 35,
+            "criticality": 6,
+            "status": "active",
+            "cable_type": "submarine"
+        },
+        {
+            "id": "CABLE-08",
+            "name": "UAE-Japan Link",
+            "source": "UAE",
+            "target": "JAPAN",
+            "capacity_gbps": 50,
+            "latency_ms": 95,
+            "criticality": 7,
+            "status": "active",
+            "cable_type": "submarine"
+        }
+    ]
+}
