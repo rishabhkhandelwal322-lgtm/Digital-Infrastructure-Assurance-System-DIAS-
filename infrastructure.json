@@ -1,0 +1,71 @@
+{
+  "project": "Digital Infrastructure Assurance",
+  "abbreviation": "DIA",
+  "nodes": [
+    "India",
+    "Singapore",
+    "UAE",
+    "Japan",
+    "Australia",
+    "Sri Lanka",
+    "Europe"
+  ],
+  "cables": [
+    {
+      "id": "CABLE-01",
+      "source": "India",
+      "target": "Singapore",
+      "capacity": 100,
+      "criticality": 10
+    },
+    {
+      "id": "CABLE-02",
+      "source": "India",
+      "target": "UAE",
+      "capacity": 80,
+      "criticality": 8
+    },
+    {
+      "id": "CABLE-03",
+      "source": "UAE",
+      "target": "Singapore",
+      "capacity": 90,
+      "criticality": 9
+    },
+    {
+      "id": "CABLE-04",
+      "source": "Singapore",
+      "target": "Japan",
+      "capacity": 70,
+      "criticality": 7
+    },
+    {
+      "id": "CABLE-05",
+      "source": "Singapore",
+      "target": "Australia",
+      "capacity": 60,
+      "criticality": 6
+    },
+    {
+      "id": "CABLE-06",
+      "source": "India",
+      "target": "Sri Lanka",
+      "capacity": 50,
+      "criticality": 5
+    },
+    {
+      "id": "CABLE-07",
+      "source": "Sri Lanka",
+      "target": "Singapore",
+      "capacity": 50,
+      "criticality": 6
+    },
+    {
+      "id": "CABLE-08",
+      "source": "UAE",
+      "target": "Europe",
+      "capacity": 80,
+      "criticality": 8
+    }
+  ]
+}
