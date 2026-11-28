@@ -155,3 +155,73 @@ def simulate_cable_failure(cable_id):
         "affected_regions": affected,
         "remaining_connections": graph.number_of_edges()
     }
+
+def simulate_multiple_cable_failures(cable_ids):
+
+    graph, data = load_network()
+
+    if not cable_ids:
+        raise ValueError("At least one cable ID is required")
+
+    if len(cable_ids) != len(set(cable_ids)):
+        raise ValueError("Duplicate cable IDs are not allowed")
+
+    failed_cables = []
+
+    # Validate all requested cables first
+    for cable_id in cable_ids:
+
+        cable = next(
+            (
+                c for c in data["cables"]
+                if c["id"] == cable_id
+            ),
+            None
+        )
+
+        if cable is None:
+            raise ValueError(f"Cable {cable_id} not found")
+
+        if cable.get("status", "active") != "active":
+            raise ValueError(f"Cable {cable_id} is already inactive")
+
+        failed_cables.append(cable)
+
+    # Remove all failed connections
+    for cable in failed_cables:
+
+        graph.remove_edge(
+            cable["source"],
+            cable["target"]
+        )
+
+    # Calculate reachable regions from India
+    reachable = sorted(
+        nx.node_connected_component(graph, "India")
+    )
+
+    affected = [
+        node for node in data["nodes"]
+        if node not in reachable
+    ]
+
+    # Identify disconnected network components
+    components = [
+        sorted(list(component))
+        for component in nx.connected_components(graph)
+    ]
+
+    return {
+        "failed_cables": [
+            cable["id"] for cable in failed_cables
+        ],
+        "total_failed_cables": len(failed_cables),
+        "reachable_regions": reachable,
+        "affected_regions": affected,
+        "affected_count": len(affected),
+        "remaining_connections": graph.number_of_edges(),
+        "connected_components": len(components),
+        "components": components,
+        "network_connected": nx.is_connected(graph)
+    }
+

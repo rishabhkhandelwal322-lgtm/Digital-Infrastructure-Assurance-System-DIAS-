@@ -6,6 +6,7 @@ from pydantic import BaseModel, Field
 from simulator import (
     load_network,
     simulate_cable_failure,
+    simulate_multiple_cable_failures,
     get_network_metrics
 )
 
@@ -48,6 +49,13 @@ class SimulationRequest(BaseModel):
     cable_id: str = Field(
         min_length=1,
         description="Cable ID, for example CABLE-01"
+    )
+
+class MultipleSimulationRequest(BaseModel):
+
+    cable_ids: list[str] = Field(
+        min_length=1,
+        description="List of cable IDs to fail simultaneously"
     )
 
 
@@ -207,6 +215,34 @@ def simulate(request: SimulationRequest):
             status_code=500,
             detail=str(error)
         ) from error
+
+# ==========================================
+# MULTIPLE CABLE FAILURE SIMULATION
+# ==========================================
+
+@app.post("/api/dia/simulate-multiple")
+def simulate_multiple(request: MultipleSimulationRequest):
+
+    try:
+
+        result = simulate_multiple_cable_failures(
+            request.cable_ids
+        )
+
+        return {
+            "project": "Digital Infrastructure Assurance",
+            "abbreviation": "DIA",
+            "simulation_type": "multiple_cable_failure",
+            "simulation": result
+        }
+
+    except ValueError as error:
+
+        raise HTTPException(
+            status_code=404,
+            detail=str(error)
+        ) from error
+
 
 
 # ==========================================
